@@ -1,26 +1,224 @@
 @import "tailwindcss";
 
+/* ===== CSS VARIABLES & DESIGN SYSTEM ===== */
 :root {
+  --primary: #1A56DB;
+  --primary-light: #3B82F6;
+  --primary-dark: #1E40AF;
+  --secondary: #111827;
+  --accent: #10B981;
+  --accent-light: #34D399;
+  --muted: #6B7280;
+  --muted-light: #9CA3AF;
+
   --background: #ffffff;
-  --foreground: #171717;
+  --background-secondary: #F9FAFB;
+  --foreground: #111827;
+  --foreground-muted: #6B7280;
+  --card-bg: #ffffff;
+  --card-border: #E5E7EB;
+  --card-hover: #F3F4F6;
+  --nav-bg: rgba(255, 255, 255, 0.8);
+  --nav-border: rgba(229, 231, 235, 0.5);
+  --section-alt: #F9FAFB;
+  --badge-bg: #EFF6FF;
+  --badge-text: #1A56DB;
+  --timeline-line: #E5E7EB;
+  --input-bg: #F9FAFB;
+  --input-border: #D1D5DB;
+  --input-focus: #1A56DB;
+  --glow: rgba(26, 86, 219, 0.15);
 }
 
+[data-theme="dark"] {
+  --primary: #3B82F6;
+  --primary-light: #60A5FA;
+  --primary-dark: #2563EB;
+  --accent: #34D399;
+  --accent-light: #6EE7B7;
+  --muted: #9CA3AF;
+  --muted-light: #D1D5DB;
+
+  --background: #0B0F1A;
+  --background-secondary: #111827;
+  --foreground: #F9FAFB;
+  --foreground-muted: #9CA3AF;
+  --card-bg: #1F2937;
+  --card-border: #374151;
+  --card-hover: #374151;
+  --nav-bg: rgba(11, 15, 26, 0.85);
+  --nav-border: rgba(55, 65, 81, 0.5);
+  --section-alt: #111827;
+  --badge-bg: rgba(59, 130, 246, 0.15);
+  --badge-text: #60A5FA;
+  --timeline-line: #374151;
+  --input-bg: #1F2937;
+  --input-border: #374151;
+  --input-focus: #3B82F6;
+  --glow: rgba(59, 130, 246, 0.2);
+}
+
+/* ===== TAILWIND THEME TOKENS ===== */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: var(--primary);
+  --color-primary-light: var(--primary-light);
+  --color-primary-dark: var(--primary-dark);
+  --color-accent: var(--accent);
+  --color-accent-light: var(--accent-light);
+  --color-muted: var(--muted);
+  --color-muted-light: var(--muted-light);
+  --color-card-bg: var(--card-bg);
+  --color-card-border: var(--card-border);
+  --color-card-hover: var(--card-hover);
+  --color-section-alt: var(--section-alt);
+  --color-badge-bg: var(--badge-bg);
+  --color-badge-text: var(--badge-text);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-nav-bg: var(--nav-bg);
+  --color-nav-border: var(--nav-border);
+  --color-background-secondary: var(--background-secondary);
+  --color-timeline-line: var(--timeline-line);
+  --color-input-bg: var(--input-bg);
+  --color-input-border: var(--input-border);
+  --color-input-focus: var(--input-focus);
+  --color-glow: var(--glow);
+
+  --font-heading: "Sora", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ===== GLOBAL STYLES ===== */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+  line-height: 1.7;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+/* ===== SELECTION ===== */
+::selection {
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--muted);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* ===== REDUCED MOTION ===== */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ===== UTILITY ANIMATIONS ===== */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px var(--glow); }
+  50% { box-shadow: 0 0 40px var(--glow), 0 0 60px var(--glow); }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes typing-cursor {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== GRADIENT TEXT ===== */
+.gradient-text {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ===== GLASS EFFECT ===== */
+.glass {
+  background: var(--nav-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--nav-border);
+}
+
+/* ===== HERO BACKGROUND GRID ===== */
+.hero-grid {
+  background-image:
+    linear-gradient(var(--card-border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--card-border) 1px, transparent 1px);
+  background-size: 60px 60px;
+  opacity: 0.3;
+}
+
+/* ===== SECTION STYLES ===== */
+.section-padding {
+  padding: 5rem 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .section-padding {
+    padding: 6rem 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-padding {
+    padding: 7rem 2rem;
+  }
 }
